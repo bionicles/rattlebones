@@ -1,0 +1,11 @@
+[package]
+name = "semver"
+description = "Semantic Versioning 2.0.0 for Rattle: parsing, precedence and version requirements"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
