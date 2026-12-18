@@ -1,0 +1,5 @@
+/target/
+/oracle/target/
+/bazel-*
+/user.bazelrc
+__pycache__/
