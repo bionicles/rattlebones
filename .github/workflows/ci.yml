@@ -1,0 +1,30 @@
+# Copyright 2026 The rattlebones authors
+# SPDX-License-Identifier: Apache-2.0
+
+# What can be checked without the Rattle compiler, which has no release to install: the crates as
+# Rust, since they are written in the part of Rust that Rattle's dialect shares.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - name: Format
+        run: cargo fmt --all --check && cargo fmt --manifest-path oracle/Cargo.toml --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Dialect
+        run: python3 tools/dialect.py
+      - name: Test
+        run: cargo test --workspace
+      - name: Test against the reference crates
+        run: cargo test --manifest-path oracle/Cargo.toml

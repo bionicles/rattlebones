@@ -1,0 +1,53 @@
+# The changes that tools/mutate.py makes and that no test can notice, since they change nothing
+# that can be seen from outside. Each was read by a person. A path, the line as it is, the line
+# as changed, and why that makes no difference.
+
+semver/src/req.rs
+- return version.patch > patch;
++ return version.patch >= patch;
+= The line runs only where the two differ, and then `>` and `>=` say the same. It is there three times.
+
+semver/src/req.rs
+- return version.minor > minor;
++ return version.minor >= minor;
+= As above, for the minor.
+
+rand/src/rng.rs
+- if low < bound {
++ if low <= bound {
+= The check only saves a division. At `low == bound` the loop inside it doesn't run, since the uneven part is below the bound.
+
+rand/src/rng.rs
+- while index < len {
++ while index <= len {
+= One index too many is listed, which no draw can pick and which `truncate` drops.
+
+rand/src/rng.rs
+- let low = (middle << 32) | (low_low & HALF);
++ let low = (middle << 32) ^ (low_low & HALF);
+= The two sides share no bit, so `|` and `^` give the same number.
+
+json/src/print.rs
+- push_value(&mut out, value, false, 0);
++ push_value(&mut out, value, false, 1);
+= The depth is only for indenting, and this printer doesn't indent.
+
+json/src/print.rs
+- let mut digits = [0u8; 20];
++ let mut digits = [0u8; 21];
+= A longer buffer than the 20 digits that a u64 can have.
+
+json/src/print.rs
+- let mut index = 0;
++ let mut index = 1;
+= The scan looks for a point or an exponent, and a number's first character is a digit or its sign.
+
+json/src/value.rs
+- if index > (usize::MAX - digit) / 10 {
++ if index >= (usize::MAX - digit) / 10 {
+= It refuses one index more, the greatest usize, and no array is that long.
+
+json/src/value.rs
+- if index > (usize::MAX - digit) / 10 {
++ if index > (usize::MAX - digit) / 11 {
+= It refuses indices past a tenth of the greatest usize sooner, and no array is that long.
