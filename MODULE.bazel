@@ -1,0 +1,20 @@
+# Copyright 2026 The rattlebones authors
+# SPDX-License-Identifier: Apache-2.0
+
+"""Libraries for Rattle: semver, rand and json."""
+
+module(
+    name = "rattlebones",
+    version = "0.1.0",
+)
+
+# Rattle has no releases and is in no registry, and its rules take the compiler from the checkout
+# that built it. So this names a checkout beside this one, as `git clone` of anthropics/rattle
+# makes it. For one elsewhere, put this line in user.bazelrc:
+#
+#     common --override_module=rattle=/path/to/rattle/rattle
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../rattle/rattle",
+)

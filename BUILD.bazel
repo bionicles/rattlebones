@@ -1,0 +1,4 @@
+# Copyright 2026 The rattlebones authors
+# SPDX-License-Identifier: Apache-2.0
+
+# The crates are in the packages below: //semver, //rand and //json.
