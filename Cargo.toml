@@ -3,7 +3,7 @@
 
 [workspace]
 resolver = "3"
-members = ["semver"]
+members = ["semver", "rand"]
 # The oracle compares these crates with the reference Rust crates. It needs crates.io, so it stays
 # out of the default build: `cargo test --manifest-path oracle/Cargo.toml`.
 exclude = ["oracle"]
