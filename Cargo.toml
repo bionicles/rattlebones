@@ -1,0 +1,28 @@
+# Cargo is the stand-in toolchain: every crate here is written in Rattle's Rust dialect (.rs files), so
+# rustc can run the tests today. BUILD.bazel in each crate is what Rattle itself reads.
+
+[workspace]
+resolver = "3"
+members = ["semver", "rand", "json"]
+# The oracle compares these crates with the reference Rust crates. It needs crates.io, so it stays
+# out of the default build: `cargo test --manifest-path oracle/Cargo.toml`.
+exclude = ["oracle"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/bionicles/rattlebones"
+publish = false
+
+# The crates keep to plain loops and comparisons on purpose (see tools/dialect.py), so the lints
+# that would rewrite those with ranges, iterators and newer syntax are off. The rest are errors.
+[workspace.lints.clippy]
+collapsible_else_if = "allow"
+collapsible_if = "allow"
+manual_div_ceil = "allow"
+manual_range_contains = "allow"
+manual_swap = "allow"
+match_like_matches_macro = "allow"
+neg_cmp_op_on_partial_ord = "allow"
+needless_range_loop = "allow"

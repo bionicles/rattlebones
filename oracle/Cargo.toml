@@ -1,0 +1,23 @@
+# Differential tests: these crates against the reference Rust crates that they follow.
+#
+# This package is not a Rattle crate and is not part of the workspace, since it needs crates.io.
+# Run it with `cargo test --manifest-path oracle/Cargo.toml`.
+
+[package]
+name = "oracle"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+ours_json = { package = "json", path = "../json" }
+ours_rand = { package = "rand", path = "../rand" }
+ours_semver = { package = "semver", path = "../semver" }
+
+rand_core = "0.6"
+rand_xoshiro = "0.6"
+ref_semver = { package = "semver", version = "1" }
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
